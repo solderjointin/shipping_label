@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#b45309" />
+    <title>Shipping Label Studio</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <div class="brand">
+          <img id="brand-logo" class="brand-logo" alt="" />
+          <div class="brand-copy">
+            <div class="brand-name">Shipping Label Studio</div>
+            <div class="brand-subtitle">A5 landscape labels from local YAML files</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span id="mode-badge" class="mode-badge" hidden></span>
+          <button id="refresh-btn" class="btn ghost" type="button" hidden>Rescan folder</button>
+          <button id="open-folder-btn" class="btn primary" type="button">Open folder</button>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <aside class="sidebar card">
+          <div class="sidebar-head">
+            <div class="eyebrow">Selected folder</div>
+            <div id="directory-name" class="directory-name">No folder selected</div>
+          </div>
+
+          <button id="new-label-btn" class="btn secondary wide" type="button" disabled>New label</button>
+
+          <div class="file-list-head">
+            <span>Labels</span>
+            <span id="file-count" class="count">0</span>
+          </div>
+          <div id="file-list" class="file-list"></div>
+
+          <div class="sidebar-foot">
+            <button id="create-template-btn" class="btn subtle wide" type="button" disabled>Create template.yaml</button>
+            <p id="storage-hint" class="hint">Choose a folder containing your YAML files and logo.</p>
+          </div>
+        </aside>
+
+        <section class="preview-panel card">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">Preview</div>
+              <h1 id="preview-title" class="panel-title">No label selected</h1>
+            </div>
+            <div class="preview-actions">
+              <button id="print-btn" class="btn secondary" type="button" disabled>Print</button>
+              <button id="pdf-btn" class="btn secondary" type="button" disabled>Export PDF</button>
+            </div>
+          </div>
+          <div id="preview-stage" class="preview-stage">
+            <div id="preview-frame" class="preview-frame" hidden>
+              <div id="preview-scaler" class="preview-scaler">
+                <div id="preview-host"></div>
+              </div>
+            </div>
+            <div id="preview-empty" class="empty-state"></div>
+          </div>
+          <div id="preview-warnings" class="preview-warnings" hidden></div>
+          <p class="preview-note">A5 landscape · 210 × 148 mm. If your browser print dialog overrides orientation, choose Landscape.</p>
+        </section>
+
+        <aside class="editor-panel card">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">Editor</div>
+              <h2 id="editor-title" class="panel-title">No label selected</h2>
+            </div>
+            <span id="dirty-badge" class="badge" hidden>Unsaved</span>
+          </div>
+
+          <div id="editor-empty" class="empty-state small">Select a label to edit its YAML, or create a new label.</div>
+
+          <div id="yaml-view" class="editor-view" hidden>
+            <div class="yaml-toolbar">
+              <span id="yaml-file-label" class="filename-chip"></span>
+              <span id="save-state" class="save-state"></span>
+            </div>
+            <textarea
+              id="yaml-editor"
+              class="yaml-editor"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              wrap="off"
+              aria-label="YAML editor"
+            ></textarea>
+            <div id="yaml-messages" class="messages" hidden></div>
+            <div class="editor-actions">
+              <button id="revert-btn" class="btn ghost" type="button" disabled>Revert</button>
+              <button id="save-yaml-btn" class="btn primary" type="button" disabled>Save YAML</button>
+            </div>
+          </div>
+
+          <div id="new-label-view" class="editor-view" hidden></div>
+        </aside>
+      </main>
+    </div>
+
+    <input id="fallback-directory-input" type="file" webkitdirectory multiple hidden />
+    <div id="output-stage" class="output-stage" aria-hidden="true"></div>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
